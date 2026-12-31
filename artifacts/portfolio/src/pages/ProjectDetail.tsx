@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useParams, Link } from "wouter";
 import { usePortfolioData, type ProjectGalleryImage } from "@/hooks/usePortfolioData";
 import { motion } from "framer-motion";
-import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink, FiLock, FiMail, FiMaximize2, FiPlayCircle, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink, FiFileText, FiLock, FiMail, FiMaximize2, FiPlayCircle, FiX } from "react-icons/fi";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/not-found";
 import { useDocumentTitle } from "@/lib/navigation";
@@ -236,7 +236,7 @@ export default function ProjectDetail() {
             </div>
 
             {/* Links */}
-            {(project.github_url || project.video_url || project.demo_status || project.source_note) && (
+            {(project.github_url || project.video_url || project.demo_status || project.source_note || !!project.extra_links?.length) && (
             <div className="p-6 bg-card rounded-2xl border border-border shadow-sm flex flex-col gap-4">
               <h3 className="text-lg font-bold mb-2">Links</h3>
               {project.github_url && (
@@ -271,6 +271,20 @@ export default function ProjectDetail() {
                   </div>
                 </a>
               )}
+              {project.extra_links?.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 rounded-xl border border-border hover:border-primary/50 hover:bg-primary/5 transition-colors group"
+                >
+                  <div className="w-10 h-10 shrink-0 rounded-full bg-background flex items-center justify-center text-foreground group-hover:text-primary transition-colors">
+                    {/\.pdf$/i.test(link.url) ? <FiFileText size={20} aria-hidden="true" /> : <FiExternalLink size={20} aria-hidden="true" />}
+                  </div>
+                  <div className="font-medium text-foreground">{link.label}</div>
+                </a>
+              ))}
               {/* Placeholder until a real demo link exists; a video_url takes precedence */}
               {project.demo_status === "coming_soon" && !project.video_url && (
                 <div
