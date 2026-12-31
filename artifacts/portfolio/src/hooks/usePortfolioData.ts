@@ -57,6 +57,8 @@ export interface ProjectData {
   source_note?: string;
   /** "grid" (default): two images per row, good for charts. "full": one image per row at full width, good for wide app screenshots. */
   gallery_layout?: "grid" | "full";
+  /** Extra links shown in the Links card (each opens in a new tab), e.g. a paper or a poster. */
+  extra_links?: { label: string; url: string }[];
 }
 
 export interface SkillData {
@@ -192,14 +194,31 @@ I built it solo for the AIREA International Competition for AI in Education. It 
   {
     id: "3",
     title: "Jayil — Tourism Recommendation Engine",
-    description: "A full-stack travel recommendation app powered by a custom association rule mining algorithm coded from scratch.",
-    thumbnail_url: `${import.meta.env.BASE_URL}projects/jayil.svg`,
-    tags: ["AI", "Automation"],
+    description: "A travel app for Saudi Arabia that recommends attractions with disjunctive rule mining, an algorithm I implemented from scratch based on my supervisor's research.",
+    thumbnail_url: `${import.meta.env.BASE_URL}projects/jayil/cover.webp`,
+    tags: ["AI", "Data Analysis"],
     github_url: "",
-    overview: "Implemented a customized Disjunctive Association Rule Mining algorithm from academic research, coded from scratch without high-level libraries, to model non-traditional item-to-item associations. Re-engineered core data structures to reduce time complexity and accelerate recommendation latency for single- and group-travel itinerary generation. Built the full pipeline end-to-end: Google Maps data extraction (R) → recommendation algorithm (Python) → Flask API → Flutter app with Firebase backend and Mapbox maps.",
-    tools_used: ["Python", "R", "Flask", "Association Rule Mining"],
-    image_gallery: [],
-    outcome: "Delivered a full-stack recommendation engine with a from-scratch algorithm optimized for low-latency itinerary generation. Graduation project, 2023."
+    date: "Graduation project · 2023",
+    gallery_layout: "full",
+    extra_links: [
+      { label: "Research paper (IEEE, 2014)", url: "https://doi.org/10.1109/ISCC.2014.6912589" },
+      { label: "Project poster (PDF)", url: `${import.meta.env.BASE_URL}jayil-poster.pdf` },
+    ],
+    // Paragraphs are separated by a blank line.
+    overview: `Jayil is a mobile travel app for visitors to Saudi Arabia. It recommends attractions, builds trip plans, and brings together the tools a tourist needs: a map, translation, currency exchange and housing reservations. It was our graduation project, built by a team of four under the supervision of Dr. Manal Al-Harbi.
+
+I built the recommendation engine and the backend. No public dataset of tourist visits existed, so I collected about 21,000 Google Maps reviews for Riyadh and AlUla with Python, then used R to group each reviewer's visits in the same city into one trip.
+
+The engine uses disjunctive rule mining, based on Dr. Al-Harbi's published research, which I implemented from scratch in Python. Standard association rules only find patterns like "visitors who went to A and B also went to C." Disjunctive rules also capture "A or B," which suits travel, where one landmark can often stand in for another. To keep it fast, I stored the data vertically, mapping each attraction to the trips that include it, so support is counted with set intersections instead of rescanning every trip. Two thresholds filter the results: one for single attractions and pairs, and a stricter one for the combined rules.
+
+On the backend, I built the Flask API that serves the recommendations, and connected the app to Firebase, the maps, translation and currency exchange. My teammates built the Flutter interface, the route planner and the Booking.com integration.`,
+    tools_used: ["Python", "R", "Flask", "Firebase", "Mapbox", "Flutter"],
+    image_gallery: [
+      { url: `${import.meta.env.BASE_URL}projects/jayil/plan.webp`, description: "Planning a trip: creating a plan, adding an attraction with related recommendations, and the day-by-day itinerary." },
+      { url: `${import.meta.env.BASE_URL}projects/jayil/explore.webp`, description: "Exploring Riyadh: the home page, the attractions map, and the list of attractions." },
+      { url: `${import.meta.env.BASE_URL}projects/jayil/services.webp`, description: "Travel services: currency exchange, voice translation, and a housing reservation." },
+    ],
+    outcome: "A working Flutter app for Riyadh and AlUla that recommends attractions and builds trip plans, backed by a Python and Flask API and Firebase."
   }
 ];
 
