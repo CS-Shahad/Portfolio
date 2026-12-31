@@ -130,8 +130,8 @@ const EXPERIENCE: ExperienceData[] = [
     company: "Saudi Services Company Limited (SSCL)",
     duration: "Oct 2024 – Present",
     achievements: [
-      "Designed 10+ Power BI dashboards across fleet, HR and operations that replaced ad hoc Excel reporting for department heads, and cut load time by 29% by rebuilding the data model and cleaning up the DAX.",
-      "Wrote a Python script that generates and formats 60+ department-level materials reports (consumption and spare parts) for the annual budget, replacing hours of manual report preparation.",
+      "Replaced ad hoc Excel reporting for department heads with 10+ Power BI dashboards across fleet, HR and operations, then cut their load time by 29% by rebuilding the data model and DAX.",
+      "Eliminated hours of manual budget prep with a Python script that generates and formats 60+ department-level materials reports (consumption and spare parts).",
       "Automated recurring data cleaning and reporting with Power Query and Power Automate, cutting manual spreadsheet work and entry errors.",
       "Built a Power Apps and SharePoint workflow that collected SOPs from 15+ functions in one place, with a live dashboard tracking each department's submissions.",
       "Coordinated with 15+ departments to gather and structure asset registers, org charts and operational records for external consulting reviews.",
