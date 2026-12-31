@@ -130,12 +130,13 @@ const EXPERIENCE: ExperienceData[] = [
     company: "Saudi Services Company Limited (SSCL)",
     duration: "Oct 2024 – Present",
     achievements: [
-      "Own end-to-end analytics across fleet, HR, operations, and budgeting. For fleet data, designed a multi-source data model with conditional logic and optimized DAX to reconcile vehicle records across separate registries.",
-      "Built Python/Pandas pipelines to clean and standardize raw data feeds, replacing manual spreadsheet processing and removing recurring data-entry errors.",
-      "Reduced Power BI dashboard load time by 29% by restructuring the underlying data model and rewriting DAX, improving responsiveness across all executive-facing reports.",
-      "Designed and deployed 10+ production dashboards across fleet, HR, and operations, replacing ad hoc Excel reporting as the primary reporting layer for department heads.",
-      "Engineered a consolidated \"Consumption\" budget pipeline pulling inputs from 60+ departments into a single automated report, eliminating a manual annual forecasting process.",
-      "Supervised 5 on-the-job trainees across two cohorts in data analytics, managing task allocation and code reviews for pipeline development."
+      "Replaced ad hoc Excel reporting for department heads with 10+ Power BI dashboards across fleet, HR and operations, then cut their load time by 29% by rebuilding the data model and DAX.",
+      "Eliminated hours of manual budget prep with a Python script that generates and formats 60+ department-level materials reports (consumption and spare parts).",
+      "Automated recurring data cleaning and reporting with Power Query and Power Automate, cutting manual spreadsheet work and entry errors.",
+      "Built a Power Apps and SharePoint workflow that collected SOPs from 15+ functions in one place, with a live dashboard tracking each department's submissions.",
+      "Coordinated with 15+ departments to gather and structure asset registers, org charts and operational records for external consulting reviews.",
+      "Built a fleet data model that reconciles vehicle records across separate registries, using conditional logic and optimized DAX.",
+      "Managed and mentored 5 Tamheer trainees across two cohorts, assigning tasks, reviewing their dashboards and handling their evaluation plans."
     ]
   }
 ];
@@ -236,13 +237,14 @@ const SKILLS: SkillData[] = [
   { id: "11", name: "Metric Definition", category: "Data Analysis & BI", icon_name: "FiActivity" },
   { id: "12", name: "Python/Pandas Pipelines", category: "Automation", icon_name: "FiTerminal" },
   { id: "13", name: "Power Automate", category: "Automation", icon_name: "FiZap" },
-  { id: "14", name: "API Integrations", category: "Automation", icon_name: "FiLink" },
-  { id: "15", name: "Scheduled Refresh Automation", category: "Automation", icon_name: "FiRefreshCw" },
-  { id: "16", name: "Python", category: "Languages & Tools", icon_name: "FiCode" },
-  { id: "17", name: "SQL", category: "Languages & Tools", icon_name: "FiDatabase" },
-  { id: "18", name: "Flask", category: "Languages & Tools", icon_name: "FiServer" },
-  { id: "19", name: "Oracle ERP", category: "Languages & Tools", icon_name: "FiBriefcase" },
-  { id: "20", name: "Git & GitHub", category: "Languages & Tools", icon_name: "FiGithub" },
+  { id: "14", name: "Power Apps & SharePoint", category: "Automation", icon_name: "FiLayers" },
+  { id: "15", name: "API Integrations", category: "Automation", icon_name: "FiLink" },
+  { id: "16", name: "Scheduled Refresh Automation", category: "Automation", icon_name: "FiRefreshCw" },
+  { id: "17", name: "Python", category: "Languages & Tools", icon_name: "FiCode" },
+  { id: "18", name: "SQL", category: "Languages & Tools", icon_name: "FiDatabase" },
+  { id: "19", name: "Flask", category: "Languages & Tools", icon_name: "FiServer" },
+  { id: "20", name: "Oracle ERP", category: "Languages & Tools", icon_name: "FiBriefcase" },
+  { id: "21", name: "Git & GitHub", category: "Languages & Tools", icon_name: "FiGithub" },
 ];
 
 const CERTIFICATIONS: CertificationData[] = [
